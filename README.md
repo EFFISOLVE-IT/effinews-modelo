@@ -1,8 +1,8 @@
-# TOTVS News — modelo de implantação
+# EffiNews — modelo de implantação
 
-Publica no grupo do Telegram da sua equipe um resumo curto de cada newsletter do **TOTVS Informa** que chega por e-mail. O resumo é feito por IA, com os links **👉 Leia mais** do próprio e-mail, e o e-mail só é marcado como lido depois que o aviso chega ao grupo.
+Publica no grupo do Telegram da sua equipe um resumo curto de cada comunicado que chega por e-mail das fontes cadastradas. A fonte padrão é a newsletter do **TOTVS Informa**; outras podem ser incluídas depois (passo 9). O resumo é feito por IA, com os links **👉 Leia mais** do próprio e-mail, e o e-mail só é marcado como lido depois que o aviso chega ao grupo.
 
-Este repositório é o **modelo**: você cria o repositório da sua empresa a partir dele, cadastra as configurações e liga. O programa em si é a GitHub Action [EFFISOLVE-IT/totvs-news](https://github.com/EFFISOLVE-IT/totvs-news), mantida pela [EFFISOLVE](https://effisolve.com.br). Você não precisa mexer em código.
+Este repositório é o **modelo**: você cria o repositório da sua empresa a partir dele, cadastra as configurações e liga. O programa em si é a GitHub Action [EFFISOLVE-IT/effinews](https://github.com/EFFISOLVE-IT/effinews), mantida pela [EFFISOLVE](https://effisolve.com.br). Você não precisa mexer em código.
 
 Exemplo de aviso:
 
@@ -15,7 +15,7 @@ Exemplo de aviso:
 
 ⚠️ Ação: aplicar até 15/12, conforme o e-mail.
 
-🤖 TOTVS News · EFFISOLVE
+🤖 EffiNews · EFFISOLVE
 ```
 
 ## Do que você precisa
@@ -23,7 +23,7 @@ Exemplo de aviso:
 | Item | Custo | Observação |
 |---|---|---|
 | Conta GitHub da empresa (organização ou usuário) | gratuito | quem implanta precisa poder criar repositório e cadastrar secrets |
-| Caixa de e-mail inscrita no TOTVS Informa, com acesso IMAP | já existe | de preferência uma caixa só para isso (ex.: `totvs-news@suaempresa.com.br`) |
+| Caixa de e-mail inscrita no TOTVS Informa, com acesso IMAP | já existe | de preferência uma caixa só para isso (ex.: `avisos@suaempresa.com.br`) |
 | Chave de IA da **Groq** (principal) | gratuito, sem cartão | passo 3 |
 | Chave de IA do **Google Gemini** (reserva) | gratuito, sem cartão | passo 3 |
 | Bot do Telegram e o grupo da equipe | gratuito | passo 4 |
@@ -35,11 +35,11 @@ Tempo estimado: 30 a 40 minutos.
 ## Passo 1 — Criar o repositório da empresa a partir do modelo
 
 1. Nesta página, clique em **Use this template** > **Create a new repository**.
-2. **Owner:** a conta ou organização da empresa. **Repository name:** por exemplo `totvs-news`.
+2. **Owner:** a conta ou organização da empresa. **Repository name:** por exemplo `effinews`.
 3. Marque **Private**. Isso é obrigatório: em repositório público os logs ficam visíveis a qualquer pessoa.
 4. Clique em **Create repository**.
 
-Se a organização restringe quais Actions podem rodar (Settings da organização > Actions > General), libere `EFFISOLVE-IT/totvs-news@*`, `actions/setup-python@*` e `actions/cache/*`.
+Se a organização restringe quais Actions podem rodar (Settings da organização > Actions > General), libere `EFFISOLVE-IT/effinews@*`, `actions/setup-python@*` e `actions/cache/*`.
 
 ## Passo 2 — Dados da caixa de e-mail
 
@@ -56,7 +56,7 @@ Se a caixa ainda não recebe o TOTVS Informa, faça a inscrição no portal da T
 
 **Groq (IA principal)**
 1. Acesse https://console.groq.com e entre com uma conta da empresa (Google ou e-mail).
-2. Menu **API Keys** > **Create API Key**. Nome: `totvs-news`.
+2. Menu **API Keys** > **Create API Key**. Nome: `effinews`.
 3. Copie a chave (ela aparece uma vez só). Ela vai no secret `AI_API_KEY` no passo 5.
 
 **Google Gemini (IA reserva)**
@@ -69,7 +69,7 @@ Se a caixa ainda não recebe o TOTVS Informa, faça a inscrição no portal da T
 ## Passo 4 — Criar o bot do Telegram e colocar no grupo
 
 1. No Telegram, abra uma conversa com **@BotFather** e envie `/newbot`.
-2. Escolha um nome (ex.: `TOTVS News`) e um usuário terminado em `bot` (ex.: `empresa_totvs_news_bot`).
+2. Escolha um nome (ex.: `EffiNews`) e um usuário terminado em `bot` (ex.: `empresa_effinews_bot`).
 3. O BotFather responde com o **token**. Ele vai no secret `TELEGRAM_BOT_TOKEN` no passo 5.
 4. Adicione o bot ao grupo da equipe, como qualquer membro. Em grupos que só administradores podem escrever, ou em canal, torne o bot administrador com permissão de publicar.
 5. O ID do grupo (`TELEGRAM_ID`) aparece no passo 6: a verificação lista os grupos em que o bot foi adicionado nas últimas 24 horas.
@@ -98,13 +98,13 @@ No repositório criado no passo 1: **Settings** > **Secrets and variables** > **
 | `IMAP_PORT` | não | padrão `993` |
 | `IMAP_FOLDER` | não | pasta lida; padrão `INBOX` |
 | `IMAP_PROCESSED_FOLDER` | não | pasta para onde mover depois de publicar (crie na caixa antes) |
-| `TOTVS_FROM_FILTER` | não | remetente; padrão `totvsinforma@totvs.com.br`. Sempre o endereço completo |
+| `FONTES` | não | fontes dos avisos, uma por linha: `endereço exato \| nome no aviso`. Padrão: só o TOTVS Informa. Veja o passo 9 |
 | `TESTE_FROM_FILTER` | não | um endereço seu, só para testes (passo 7). Apague em produção |
 | `AI_ENDPOINT`, `AI_MODEL` | não | trocar o provedor ou os modelos da IA principal (padrão Groq, `openai/gpt-oss-120b,openai/gpt-oss-20b`) |
 | `AI2_ENDPOINT`, `AI2_MODEL` | não | idem para a reserva (padrão Gemini, `gemini-flash-latest,gemini-flash-lite-latest`) |
 | `AI_ORDEM` | não | `AI2,AI` usa o Gemini primeiro |
 | `AI_PAUSA_MIN` | não | minutos que um modelo com falha fica pausado; padrão `120` |
-| `TOTVS_NEWS_ATIVO` | **não cadastre ainda** | `true` liga o agendamento (passo 8) |
+| `EFFINEWS_ATIVO` | **não cadastre ainda** | `true` liga o agendamento (passo 8) |
 
 ## Passo 6 — Verificar a configuração
 
@@ -120,26 +120,42 @@ Repita até tudo ficar ✅. Os ⚠️ não impedem o funcionamento.
 
 ## Passo 7 — Testar sem publicar
 
-1. **Actions** > **TOTVS News** > **Run workflow**.
+1. **Actions** > **EffiNews** > **Run workflow**.
 2. Deixe **dry_run** marcado e marque **include_seen** (assim o teste usa e-mails do TOTVS Informa já recebidos, mesmo lidos).
-3. Clique em **Run workflow**, abra a execução e o passo **TOTVS News**. O log mostra cada aviso exatamente como seria publicado. Nada é enviado e nada é marcado como lido.
+3. Clique em **Run workflow**, abra a execução e o passo **EffiNews**. O log mostra cada aviso exatamente como seria publicado. Nada é enviado e nada é marcado como lido.
 
-**Teste no grupo (opcional):** cadastre `TESTE_FROM_FILTER` com o seu e-mail, encaminhe uma newsletter do TOTVS Informa desse endereço para a caixa e rode **TOTVS News** com **dry_run desmarcado**. O aviso chega ao grupo com a marca 🧪 TESTE. Depois apague a variável `TESTE_FROM_FILTER`.
+**Teste no grupo (opcional):** cadastre `TESTE_FROM_FILTER` com o seu e-mail, encaminhe uma newsletter do TOTVS Informa desse endereço para a caixa e rode **EffiNews** com **dry_run desmarcado**. O aviso chega ao grupo com a marca 🧪 TESTE. Depois apague a variável `TESTE_FROM_FILTER`.
 
-Se o log mostrar `0` e-mails, rode com **diagnose** marcado: ele lista as pastas da caixa e onde estão os e-mails do remetente.
+Se o log mostrar `0` e-mails, rode com **diagnose** marcado: ele lista as pastas da caixa e onde estão os e-mails das fontes.
 
 ## Passo 8 — Ligar
 
-Cadastre a variável `TOTVS_NEWS_ATIVO` com o valor `true`.
+Cadastre a variável `EFFINEWS_ATIVO` com o valor `true`.
 
 Pronto: o bot roda a cada 30 minutos, das 07h às 19h, de segunda a sexta. O GitHub pode atrasar execuções agendadas em alguns minutos. Para desligar, mude a variável para `false`.
 
+## Passo 9 (opcional) — Incluir outras fontes de avisos
+
+Além do TOTVS Informa, o EffiNews pode resumir outros comunicados que cheguem à mesma caixa (newsletter de um fornecedor, boletim de um órgão público).
+
+1. Faça a inscrição desse comunicado com o endereço da caixa.
+2. Crie (ou edite) a variável `FONTES`, uma fonte por linha, no formato `endereço exato | nome que aparece no aviso`. Inclua também o TOTVS Informa, se quiser continuar recebendo:
+   ```
+   totvsinforma@totvs.com.br | TOTVS Informa
+   boletim@fornecedor.com.br | Boletim do Fornecedor
+   ```
+3. Rode **Verificar configuração**: cada fonte aparece com a quantidade de e-mails na caixa.
+
+Regras:
+- Use sempre o endereço exato do remetente, nunca só uma palavra: e-mails falsos usam nomes conhecidos.
+- **Só comunicados públicos ou de massa.** Nos planos gratuitos, os provedores de IA podem usar o conteúdo para treino. E-mails internos, de clientes ou com dados de pessoas (RH, financeiro, banco) não devem ser fontes, a menos que a empresa contrate um provedor de IA que não use os dados.
+
 ## Dia a dia
 
-- **Execuções:** aba Actions > TOTVS News. Execução verde = ok. Vermelha = algum aviso não foi enviado; ele será tentado de novo na próxima execução.
+- **Execuções:** aba Actions > EffiNews. Execução verde = ok. Vermelha = algum aviso não foi enviado; ele será tentado de novo na próxima execução.
 - **IA com falha:** se a Groq estiver sobrecarregada, o bot usa o Gemini. Se as duas falharem, o aviso sai mesmo assim, com trechos do e-mail e a observação "Resumo automático indisponível".
 - **Trocar senha ou chave:** atualize o secret e rode **Verificar configuração**.
-- **Atualizações:** o workflow usa `EFFISOLVE-IT/totvs-news@v1`, que recebe correções automaticamente. Para fixar uma versão, troque `@v1` por `@v1.0.0` nos dois arquivos em `.github/workflows/`.
+- **Atualizações:** o workflow usa `EFFISOLVE-IT/effinews@v1`, que recebe correções automaticamente. Para fixar uma versão, troque `@v1` por `@v1.0.0` nos dois arquivos em `.github/workflows/`.
 
 ## Erros comuns
 
@@ -152,12 +168,12 @@ Pronto: o bot roda a cada 30 minutos, das 07h às 19h, de segunda a sexta. O Git
 | `IA ... respondeu 401` ou `403` | chave de IA inválida ou revogada |
 | `IA ... respondeu 404` | o provedor retirou o modelo; ajuste `AI_MODEL` ou `AI2_MODEL` conforme a lista do provedor (https://console.groq.com/docs/models) |
 | `IA ... respondeu 429` ou `503` | limite do plano gratuito ou sobrecarga momentânea; o bot passa ao próximo modelo sozinho |
-| `não é um endereço completo` | `TOTVS_FROM_FILTER` ou `TESTE_FROM_FILTER` com só uma palavra; use o e-mail completo |
-| Action `EFFISOLVE-IT/totvs-news` bloqueada | a organização restringe Actions; veja o fim do passo 1 |
-| O agendamento não roda | `TOTVS_NEWS_ATIVO` não é `true`, ou os workflows não foram habilitados na aba Actions |
+| `não é um endereço completo` | uma linha de `FONTES` (ou `TESTE_FROM_FILTER`) com só uma palavra; use o e-mail completo |
+| Action `EFFISOLVE-IT/effinews` bloqueada | a organização restringe Actions; veja o fim do passo 1 |
+| O agendamento não roda | `EFFINEWS_ATIVO` não é `true`, ou os workflows não foram habilitados na aba Actions |
 
 ## Licença e marcas
 
-Os arquivos deste modelo podem ser usados livremente para implantar o TOTVS News. A Action `EFFISOLVE-IT/totvs-news` é da EFFISOLVE, com todos os direitos reservados; o uso é permitido apenas como GitHub Action (veja a licença de lá).
+Os arquivos deste modelo podem ser usados livremente para implantar o EffiNews. A Action `EFFISOLVE-IT/effinews` é da EFFISOLVE, com todos os direitos reservados; o uso é permitido apenas como GitHub Action (veja a licença de lá).
 
-TOTVS, Protheus e TOTVS Informa são marcas de seus respectivos titulares. Este produto é independente e não é afiliado à TOTVS S.A.
+TOTVS, Protheus e TOTVS Informa são marcas de seus respectivos titulares. O EffiNews é independente e não é afiliado à TOTVS S.A.

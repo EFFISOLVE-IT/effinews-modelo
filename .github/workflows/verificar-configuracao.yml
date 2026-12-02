@@ -15,9 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: EFFISOLVE-IT/totvs-news@v1
+      - uses: EFFISOLVE-IT/effinews@v1
         env:
-          TOTVS_NEWS_ATIVO: ${{ vars.TOTVS_NEWS_ATIVO }}
+          EFFINEWS_ATIVO: ${{ vars.EFFINEWS_ATIVO }}
         with:
           verificar: "true"
           server_imap: ${{ vars.SERVER_IMAP }}
@@ -26,6 +26,7 @@ jobs:
           email_password: ${{ secrets.EMAIL_PASSWORD }}
           imap_folder: ${{ vars.IMAP_FOLDER }}
           imap_processed_folder: ${{ vars.IMAP_PROCESSED_FOLDER }}
+          fontes: ${{ vars.FONTES }}
           totvs_from_filter: ${{ vars.TOTVS_FROM_FILTER }}
           teste_from_filter: ${{ vars.TESTE_FROM_FILTER }}
           telegram_id: ${{ vars.TELEGRAM_ID }}

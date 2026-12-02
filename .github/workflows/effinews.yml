@@ -1,9 +1,9 @@
-name: TOTVS News
+name: EffiNews
 
 on:
   schedule:
     # A cada 30 minutos, das 07h às 19h (Brasília = UTC-3), de segunda a sexta.
-    # Só roda de verdade quando a variável TOTVS_NEWS_ATIVO for true.
+    # Só roda de verdade quando a variável EFFINEWS_ATIVO for true.
     - cron: "*/30 10-22 * * 1-5"
   workflow_dispatch:
     inputs:
@@ -16,7 +16,7 @@ on:
         type: boolean
         default: false
       diagnose:
-        description: "Diagnóstico: lista as pastas e onde estão os e-mails do remetente (não envia nada)"
+        description: "Diagnóstico: lista as pastas e onde estão os e-mails das fontes (não envia nada)"
         type: boolean
         default: false
       max_emails:
@@ -28,16 +28,16 @@ permissions:
   contents: read
 
 concurrency:
-  group: totvs-news
+  group: effinews
   cancel-in-progress: false
 
 jobs:
-  totvs-news:
-    if: github.event_name == 'workflow_dispatch' || vars.TOTVS_NEWS_ATIVO == 'true'
+  effinews:
+    if: github.event_name == 'workflow_dispatch' || vars.EFFINEWS_ATIVO == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: EFFISOLVE-IT/totvs-news@v1
+      - uses: EFFISOLVE-IT/effinews@v1
         with:
           server_imap: ${{ vars.SERVER_IMAP }}
           imap_port: ${{ vars.IMAP_PORT }}
@@ -45,6 +45,7 @@ jobs:
           email_password: ${{ secrets.EMAIL_PASSWORD }}
           imap_folder: ${{ vars.IMAP_FOLDER }}
           imap_processed_folder: ${{ vars.IMAP_PROCESSED_FOLDER }}
+          fontes: ${{ vars.FONTES }}
           totvs_from_filter: ${{ vars.TOTVS_FROM_FILTER }}
           teste_from_filter: ${{ vars.TESTE_FROM_FILTER }}
           telegram_id: ${{ vars.TELEGRAM_ID }}
