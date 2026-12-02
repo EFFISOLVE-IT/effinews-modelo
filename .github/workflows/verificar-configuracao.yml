@@ -1,0 +1,41 @@
+name: Verificar configuração
+
+# Confere variáveis e secrets e testa a caixa de e-mail, a IA e o Telegram.
+# Não publica nada no grupo e não marca nenhum e-mail como lido.
+# O resultado aparece no resumo da execução (aba Summary), com a lista do que falta.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: EFFISOLVE-IT/totvs-news@v1
+        env:
+          TOTVS_NEWS_ATIVO: ${{ vars.TOTVS_NEWS_ATIVO }}
+        with:
+          verificar: "true"
+          server_imap: ${{ vars.SERVER_IMAP }}
+          imap_port: ${{ vars.IMAP_PORT }}
+          email_user: ${{ vars.EMAIL_USER }}
+          email_password: ${{ secrets.EMAIL_PASSWORD }}
+          imap_folder: ${{ vars.IMAP_FOLDER }}
+          imap_processed_folder: ${{ vars.IMAP_PROCESSED_FOLDER }}
+          totvs_from_filter: ${{ vars.TOTVS_FROM_FILTER }}
+          teste_from_filter: ${{ vars.TESTE_FROM_FILTER }}
+          telegram_id: ${{ vars.TELEGRAM_ID }}
+          telegram_bot_token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          publico: ${{ vars.PUBLICO }}
+          ai_endpoint: ${{ vars.AI_ENDPOINT }}
+          ai_model: ${{ vars.AI_MODEL }}
+          ai_api_key: ${{ secrets.AI_API_KEY }}
+          ai2_endpoint: ${{ vars.AI2_ENDPOINT }}
+          ai2_model: ${{ vars.AI2_MODEL }}
+          ai2_api_key: ${{ secrets.AI2_API_KEY }}
+          ai_ordem: ${{ vars.AI_ORDEM }}
+          ai_pausa_min: ${{ vars.AI_PAUSA_MIN }}

@@ -1,0 +1,64 @@
+name: TOTVS News
+
+on:
+  schedule:
+    # A cada 30 minutos, das 07h às 19h (Brasília = UTC-3), de segunda a sexta.
+    # Só roda de verdade quando a variável TOTVS_NEWS_ATIVO for true.
+    - cron: "*/30 10-22 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Teste: só mostra no log, não envia ao Telegram nem marca como lido"
+        type: boolean
+        default: true
+      include_seen:
+        description: "Teste: incluir e-mails já lidos (só vale com dry_run marcado)"
+        type: boolean
+        default: false
+      diagnose:
+        description: "Diagnóstico: lista as pastas e onde estão os e-mails do remetente (não envia nada)"
+        type: boolean
+        default: false
+      max_emails:
+        description: "Quantidade máxima de e-mails por execução"
+        type: string
+        default: "10"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: totvs-news
+  cancel-in-progress: false
+
+jobs:
+  totvs-news:
+    if: github.event_name == 'workflow_dispatch' || vars.TOTVS_NEWS_ATIVO == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: EFFISOLVE-IT/totvs-news@v1
+        with:
+          server_imap: ${{ vars.SERVER_IMAP }}
+          imap_port: ${{ vars.IMAP_PORT }}
+          email_user: ${{ vars.EMAIL_USER }}
+          email_password: ${{ secrets.EMAIL_PASSWORD }}
+          imap_folder: ${{ vars.IMAP_FOLDER }}
+          imap_processed_folder: ${{ vars.IMAP_PROCESSED_FOLDER }}
+          totvs_from_filter: ${{ vars.TOTVS_FROM_FILTER }}
+          teste_from_filter: ${{ vars.TESTE_FROM_FILTER }}
+          telegram_id: ${{ vars.TELEGRAM_ID }}
+          telegram_bot_token: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          publico: ${{ vars.PUBLICO }}
+          ai_endpoint: ${{ vars.AI_ENDPOINT }}
+          ai_model: ${{ vars.AI_MODEL }}
+          ai_api_key: ${{ secrets.AI_API_KEY }}
+          ai2_endpoint: ${{ vars.AI2_ENDPOINT }}
+          ai2_model: ${{ vars.AI2_MODEL }}
+          ai2_api_key: ${{ secrets.AI2_API_KEY }}
+          ai_ordem: ${{ vars.AI_ORDEM }}
+          ai_pausa_min: ${{ vars.AI_PAUSA_MIN }}
+          dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          include_seen: ${{ inputs.include_seen || 'false' }}
+          diagnose: ${{ inputs.diagnose || 'false' }}
+          max_emails: ${{ inputs.max_emails || '10' }}

@@ -1,0 +1,9 @@
+Modelo de implantação do TOTVS News
+Copyright (c) 2026 EFFISOLVE (https://effisolve.com.br)
+
+Os arquivos deste repositório modelo (workflows e documentação) podem ser
+copiados e adaptados livremente para implantar o TOTVS News.
+
+A GitHub Action EFFISOLVE-IT/totvs-news, usada por estes workflows, não faz
+parte desta permissão: ela é da EFFISOLVE, com todos os direitos reservados,
+e seu uso é regido pela licença do repositório dela.
